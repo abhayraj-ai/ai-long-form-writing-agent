@@ -1,5 +1,7 @@
 # Atlas — AI Editorial Agent
 
+[![CI](https://github.com/abhayraj-ai/ai-long-form-writing-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/abhayraj-ai/ai-long-form-writing-agent/actions/workflows/tests.yml) [![License](https://img.shields.io/badge/license-PolyForm_Noncommercial-orange.svg)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-live-2ea44f.svg)](https://ai-agent-blog-generator-app.vercel.app)
+
 Production-oriented LangGraph + DeepAgents pipeline for planning, drafting,
 reviewing, and approving long-form publishing — books, blog series, reports,
 and research papers — with grounded research, automated evaluation, persistent
@@ -56,6 +58,21 @@ Toggle from the top header bar or the Settings page. Preference persists
 per-device and follows `prefers-color-scheme` when set to *System*.
 
 ![Atlas home in dark mode](docs/assets/ui-home-dark.png)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Next.js control plane] -->|REST| API[FastAPI backend]
+    CLI[CLI] --> SVC
+    API --> SVC[Pipeline service]
+    SVC --> G[LangGraph outline + blog graphs]
+    G --> R[Research] --> P[Series plan] --> D[Draft] --> RV[Review] --> I[Improve] --> AS[Assets] --> AP{Human approval} --> PB[Publish]
+    G -.-> DA[DeepAgents subagents]
+    G -.-> M[(Skill memory)]
+    SVC --> FS[(Run artifacts on disk)]
+    G -.-> LS[LangSmith traces + evals]
+```
 
 ## Quick start
 
@@ -184,3 +201,11 @@ SCREENSHOT_API_BASE=http://127.0.0.1:8123 npm run screenshots
 Licensed under the PolyForm Noncommercial 1.0.0. See `LICENSE`, `NOTICE`,
 `COMMERCIAL.md`, and `LICENSE_POLICY.md`. Commercial use requires a separate
 written license — open an issue or contact the maintainers.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks and the pull request workflow, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community guidelines.
+
+## Security
+
+Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
